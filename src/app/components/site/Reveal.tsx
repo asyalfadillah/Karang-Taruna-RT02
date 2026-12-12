@@ -39,7 +39,7 @@ export function SectionHeading({
     <div className={`max-w-2xl mb-12 ${isCenter ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
         <div className={`mb-4 ${isCenter ? "text-center" : ""}`}>
-          <span className="text-xs tracking-[0.18em] uppercase text-[#A8802F]" style={{ fontWeight: 600 }}>
+          <span className="text-xs tracking-[0.18em] uppercase text-[#8A6620]" style={{ fontWeight: 600 }}>
             {eyebrow}
           </span>
         </div>

@@ -71,7 +71,7 @@ export function Kalender() {
               <Reveal key={e.id} delay={i * 0.1}>
                 <div className="rounded-xl p-4 bg-gradient-to-br from-[#1C3A54] to-[#122A3D] text-white shadow-lg h-full">
                   <div className="flex items-center gap-2 mb-1">
-                    <EventIcon type={e.type} className="size-3.5 text-[#A8802F]" />
+                    <EventIcon type={e.type} className="size-3.5 text-[#8A6620]" />
                     <span className="text-[11px] text-white/70">{formatDate(e.date)}</span>
                   </div>
                   <h3 className="mb-3 text-sm line-clamp-1" style={{ fontWeight: 700 }}>{e.title}</h3>
@@ -91,8 +91,8 @@ export function Kalender() {
                   <CalendarDays className="size-5" /> {MONTHS[cursor.m]} {cursor.y}
                 </h3>
                 <div className="flex gap-1">
-                  <button onClick={() => move(-1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronLeft className="size-5" /></button>
-                  <button onClick={() => move(1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronRight className="size-5" /></button>
+                  <button aria-label="Bulan sebelumnya" onClick={() => move(-1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronLeft className="size-5" /></button>
+                  <button aria-label="Bulan berikutnya" onClick={() => move(1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronRight className="size-5" /></button>
                 </div>
               </div>
               <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground mb-1">

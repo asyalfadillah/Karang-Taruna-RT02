@@ -18,7 +18,7 @@ export function Hero() {
   return (
     <section id="beranda" className="relative min-h-[92vh] md:min-h-screen flex items-end md:items-center overflow-hidden">
       {/* slider */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         <motion.div
           key={idx}
           className="absolute inset-0"
@@ -27,7 +27,7 @@ export function Hero() {
           exit={{ opacity: 0 }}
           transition={{ duration: 1.4, ease: "easeOut" }}
         >
-          <img src={HERO_SLIDES[idx].image} alt={HERO_SLIDES[idx].title} className="size-full object-cover" fetchPriority="high" decoding="async" />
+          <img src={HERO_SLIDES[idx].image} srcSet={`${HERO_SLIDES[idx].image.replace("w=1200","w=640")} 640w, ${HERO_SLIDES[idx].image} 1200w`} sizes="100vw" alt={HERO_SLIDES[idx].title} width={1200} height={800} className="size-full object-cover" fetchPriority={idx === 0 ? "high" : "auto"} decoding="async" />
         </motion.div>
       </AnimatePresence>
       {/* Overlay lebih gelap di bawah (tempat teks), lebih terang di atas — bukan gradient penuh warna */}
@@ -71,7 +71,7 @@ export function Hero() {
             onClick={() => setIdx(i)}
             className="transition-colors"
             style={{ color: i === idx ? "#A8802F" : undefined, fontWeight: i === idx ? 700 : 400 }}
-            aria-label={`Slide ${i + 1}`}
+            aria-label={`Slide 0${i + 1}`}
           >
             0{i + 1}
           </button>

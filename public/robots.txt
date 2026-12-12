@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /adminrt02
+
+Sitemap: https://karang-taruna-rt-02.vercel.app/sitemap.xml

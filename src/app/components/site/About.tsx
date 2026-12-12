@@ -21,7 +21,7 @@ export function About() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.08}>
               <div className="h-full pt-2">
-                <span className="block text-3xl text-[#A8802F]/70" style={{ fontFamily: "var(--font-heading)", fontWeight: 500 }}>
+                <span className="block text-3xl text-[#8A6620]/70" style={{ fontFamily: "var(--font-heading)", fontWeight: 500 }}>
                   {f.n}
                 </span>
                 <h3 className="mt-3 text-[#211C17]" style={{ fontWeight: 600 }}>{f.title}</h3>

@@ -22,7 +22,7 @@ export function Countdown({ date, compact, large }: { date: string; compact?: bo
   }, [date]);
 
   if (t.done) {
-    return <span className="text-sm text-[#A8802F]" style={{ fontWeight: 600 }}>🎉 Hari ini!</span>;
+    return <span className="text-sm text-[#8A6620]" style={{ fontWeight: 600 }}>🎉 Hari ini!</span>;
   }
 
   const items = [

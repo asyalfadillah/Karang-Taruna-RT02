@@ -49,7 +49,7 @@ export function Articles() {
             {list.map((a, idx) => (
               <Reveal key={a.id} delay={idx * 0.04}>
                 <article className="h-full flex flex-col rounded-2xl bg-[#F6F2EA] p-6">
-                  <div className="flex items-center gap-2 text-xs text-[#A8802F]" style={{ fontWeight: 600 }}>
+                  <div className="flex items-center gap-2 text-xs text-[#8A6620]" style={{ fontWeight: 600 }}>
                     {a.category === "kesehatan" ? <HeartPulse className="size-4" /> : <Leaf className="size-4" />}
                     {a.category === "kesehatan" ? i.kesehatan : i.lingkungan}
                   </div>

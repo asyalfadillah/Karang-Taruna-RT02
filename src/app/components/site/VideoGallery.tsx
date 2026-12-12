@@ -22,7 +22,7 @@ export function VideoGallery() {
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <div className="max-w-2xl mx-auto text-center mb-12">
-            <span className="inline-block mb-3 px-4 py-1 rounded-full bg-white/10 text-[#A8802F] text-sm uppercase tracking-wide">{t("video.badge")}</span>
+            <span className="inline-block mb-3 px-4 py-1 rounded-full bg-white/10 text-[#8A6620] text-sm uppercase tracking-wide">{t("video.badge")}</span>
             <h2 className="text-3xl md:text-4xl" style={{ fontWeight: 700 }}>{t("video.title")}</h2>
             <p className="mt-4 text-white/70">{t("video.desc")}</p>
           </div>
@@ -30,7 +30,7 @@ export function VideoGallery() {
 
         {videos.length === 0 && (
           <div className="text-center py-16 rounded-2xl border-2 border-dashed border-white/20">
-            <p className="text-lg text-[#A8802F]" style={{ fontWeight: 600 }}>{t("video.empty")}</p>
+            <p className="text-lg text-[#8A6620]" style={{ fontWeight: 600 }}>{t("video.empty")}</p>
             <p className="text-white/60 mt-1">{t("video.emptySub")}</p>
           </div>
         )}
@@ -55,7 +55,7 @@ export function VideoGallery() {
                   <p className="mt-2 text-sm text-white/60 line-clamp-2">{v.description}</p>
                   <div className="mt-3 flex items-center justify-between">
                     <span className="flex items-center gap-1 text-xs text-white/50"><Calendar className="size-3.5" /> {formatDate(v.date)}</span>
-                    <button onClick={() => openVideo(v)} className="flex items-center gap-1 text-sm text-[#A8802F] hover:underline" style={{ fontWeight: 600 }}>
+                    <button onClick={() => openVideo(v)} className="flex items-center gap-1 text-sm text-[#8A6620] hover:underline" style={{ fontWeight: 600 }}>
                       {t("video.watch")} {isEmbeddable(v) ? "→" : <ExternalLink className="size-3.5" />}
                     </button>
                   </div>
