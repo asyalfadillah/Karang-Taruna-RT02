@@ -137,7 +137,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             </div>
 
             {/* filters + sort */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-black/5 bg-[#F6F2EA]">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-black/5 bg-[#F2F4F6]">
               <div className="flex flex-wrap gap-2">
                 {(["semua", "album", "foto", "video"] as Filter[]).map((f) => (
                   <button
@@ -191,7 +191,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                     ) : (
                       <div className="flex flex-wrap gap-2">
                         {recent.map((r) => (
-                          <button key={r} onClick={() => setQuery(r)} className="text-sm px-3 py-1 rounded-full bg-[#F6F2EA] hover:bg-[#1C3A54]/10 transition">
+                          <button key={r} onClick={() => setQuery(r)} className="text-sm px-3 py-1 rounded-full bg-[#F2F4F6] hover:bg-[#1C3A54]/10 transition">
                             {r}
                           </button>
                         ))}
@@ -204,7 +204,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {POPULAR.map((r) => (
-                        <button key={r} onClick={() => runSearch(r)} className="text-sm px-3 py-1 rounded-full bg-[#F6F2EA] hover:bg-[#1C3A54]/10 transition">
+                        <button key={r} onClick={() => runSearch(r)} className="text-sm px-3 py-1 rounded-full bg-[#F2F4F6] hover:bg-[#1C3A54]/10 transition">
                           {r}
                         </button>
                       ))}
@@ -223,7 +223,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                   <button
                     key={r.type + r.id}
                     onClick={() => go(r)}
-                    className="w-full flex items-center gap-4 px-5 py-3 hover:bg-[#F6F2EA] transition text-left"
+                    className="w-full flex items-center gap-4 px-5 py-3 hover:bg-[#F2F4F6] transition text-left"
                   >
                     <img src={r.thumb} alt={r.title} loading="lazy" className="size-14 rounded-lg object-cover shrink-0" />
                     <div className="flex-1 min-w-0">

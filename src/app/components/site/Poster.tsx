@@ -13,7 +13,7 @@ export function PosterSection() {
   if (active.length === 0) return null;
 
   return (
-    <section id="poster-informasi" className="py-24 bg-[#F6F2EA]">
+    <section id="poster-informasi" className="py-16 md:py-28 bg-[#F2F4F6]">
       <div className="max-w-5xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading eyebrow={t("poster.eyebrow")} title={t("poster.title")} desc={t("poster.desc")} />

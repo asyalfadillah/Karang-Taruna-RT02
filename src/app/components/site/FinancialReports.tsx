@@ -30,7 +30,7 @@ function PreviewModal({ report, onClose }: { report: Report; onClose: () => void
           </button>
         </div>
 
-        <div className="flex-1 overflow-auto bg-[#F6F2EA]">
+        <div className="flex-1 overflow-auto bg-[#F2F4F6]">
           {report.fileType === "pdf" ? (
             <iframe src={report.fileUrl} title={report.title} className="w-full h-full min-h-[65vh]" />
           ) : (
@@ -101,7 +101,7 @@ export function FinancialReports() {
   if (reports.length === 0) return null;
 
   return (
-    <section id="laporan-keuangan" className="py-24 bg-white">
+    <section id="laporan-keuangan" className="py-16 md:py-28 bg-white">
       <div className="max-w-4xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading
@@ -116,7 +116,7 @@ export function FinancialReports() {
             const open = openYear === year;
             return (
               <Reveal key={year} delay={i * 0.05}>
-                <div className="rounded-2xl border border-black/5 overflow-hidden bg-[#F6F2EA]">
+                <div className="rounded-2xl border border-black/5 overflow-hidden bg-[#F2F4F6]">
                   <button
                     onClick={() => setOpenYear(open ? null : year)}
                     className="w-full flex items-center justify-between gap-3 p-4 md:p-5 text-left"

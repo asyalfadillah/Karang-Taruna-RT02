@@ -25,16 +25,16 @@ export function Articles() {
   ];
 
   return (
-    <section id="info" className="py-20 md:py-28 bg-white">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
+    <section id="info" className="py-16 md:py-28 bg-[#F2F4F6]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         <SectionHeading eyebrow={i.eyebrow} title={i.title} desc={i.desc} />
 
-        <div className="flex justify-center gap-2 mb-10">
+        <div className="flex gap-2 mb-8">
           {tabs.map((x) => (
             <button
               key={x.k}
               onClick={() => setCat(x.k)}
-              className={`px-4 py-2 rounded-full text-sm transition ${cat === x.k ? "bg-[#1C3A54] text-white" : "bg-[#F6F2EA] text-[#211C17] hover:bg-[#ebe4d6]"}`}
+              className={`px-4 py-2 rounded-full text-sm transition ${cat === x.k ? "bg-[#1C3A54] text-white" : "bg-[#F2F4F6] text-[#101923] hover:bg-[#ebe4d6]"}`}
               style={{ fontWeight: 500 }}
             >
               {x.l}
@@ -48,12 +48,12 @@ export function Articles() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {list.map((a, idx) => (
               <Reveal key={a.id} delay={idx * 0.04}>
-                <article className="h-full flex flex-col rounded-2xl bg-[#F6F2EA] p-6">
+                <article className="h-full flex flex-col rounded-2xl bg-[#F2F4F6] p-6">
                   <div className="flex items-center gap-2 text-xs text-[#8A6620]" style={{ fontWeight: 600 }}>
                     {a.category === "kesehatan" ? <HeartPulse className="size-4" /> : <Leaf className="size-4" />}
                     {a.category === "kesehatan" ? i.kesehatan : i.lingkungan}
                   </div>
-                  <h3 className="mt-3 text-lg text-[#211C17] leading-snug" style={{ fontWeight: 600 }}>{a.title}</h3>
+                  <h3 className="mt-3 text-lg text-[#101923] leading-snug" style={{ fontWeight: 600 }}>{a.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">{a.summary}</p>
                   <div className="mt-4 text-xs text-muted-foreground">{a.source} · {formatDate(a.createdAt.slice(0, 10))}</div>
                   {a.sourceUrl && (
@@ -67,9 +67,9 @@ export function Articles() {
           </div>
         )}
 
-        <div className="mt-12 text-center">
-          <div className="text-xs tracking-[0.18em] uppercase text-muted-foreground mb-3" style={{ fontWeight: 600 }}>{i.portals}</div>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <div className="mt-12">
+          <div className="text-sm text-muted-foreground mb-3" style={{ fontWeight: 600 }}>{i.portals}</div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             {PORTALS.map((p) => (
               <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#1C3A54] hover:text-[#9C2B2F] inline-flex items-center gap-1.5">
                 {p.name} <ExternalLink className="size-3" />

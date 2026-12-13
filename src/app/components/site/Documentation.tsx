@@ -13,7 +13,7 @@ export function Documentation({ onSearch }: { onSearch: () => void }) {
   const [view, setView] = useState<"grid" | "list">("grid");
 
   return (
-    <section id="dokumentasi" className="py-24 bg-[#F6F2EA]">
+    <section id="dokumentasi" className="py-16 md:py-28 bg-[#F2F4F6]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading

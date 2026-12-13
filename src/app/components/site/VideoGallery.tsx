@@ -18,19 +18,18 @@ export function VideoGallery() {
   };
 
   return (
-    <section id="video" className="py-24 bg-[#122A3D] text-white">
+    <section id="video" className="py-16 md:py-28 bg-[#122A3D] text-white">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
-          <div className="max-w-2xl mx-auto text-center mb-12">
-            <span className="inline-block mb-3 px-4 py-1 rounded-full bg-white/10 text-[#8A6620] text-sm uppercase tracking-wide">{t("video.badge")}</span>
-            <h2 className="text-3xl md:text-4xl" style={{ fontWeight: 700 }}>{t("video.title")}</h2>
-            <p className="mt-4 text-white/70">{t("video.desc")}</p>
+          <div className="mb-10 md:mb-14 grid gap-4 md:grid-cols-12 md:items-end">
+            <h2 className="md:col-span-7 text-[2rem] md:text-5xl leading-[1.06] tracking-[-0.03em]" style={{ fontWeight: 700 }}>{t("video.title")}</h2>
+            <p className="md:col-span-5 md:justify-self-end max-w-md text-white/70 leading-relaxed">{t("video.desc")}</p>
           </div>
         </Reveal>
 
         {videos.length === 0 && (
           <div className="text-center py-16 rounded-2xl border-2 border-dashed border-white/20">
-            <p className="text-lg text-[#8A6620]" style={{ fontWeight: 600 }}>{t("video.empty")}</p>
+            <p className="text-lg text-white" style={{ fontWeight: 600 }}>{t("video.empty")}</p>
             <p className="text-white/60 mt-1">{t("video.emptySub")}</p>
           </div>
         )}

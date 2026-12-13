@@ -18,16 +18,16 @@ const CONTACTS = [
 export function Contact() {
   const { t } = useLang();
   return (
-    <section id="kontak" className="py-24 bg-white">
+    <section id="kontak" className="py-16 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading eyebrow={t("contact.eyebrow")} title={t("contact.title")} desc={t("contact.desc")} />
         </Reveal>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8 [&>*]:min-w-0">
           <Reveal>
             <div className="space-y-5">
-              <div className="rounded-2xl border border-black/5 bg-[#F6F2EA] p-6">
+              <div className="rounded-2xl border border-black/5 bg-[#F2F4F6] p-6">
                 <div className="flex gap-4">
                   <span className="grid place-items-center size-12 rounded-xl bg-[#1C3A54] text-white shrink-0"><MapPin className="size-6" /></span>
                   <div>

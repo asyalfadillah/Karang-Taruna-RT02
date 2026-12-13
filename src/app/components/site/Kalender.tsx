@@ -54,7 +54,7 @@ export function Kalender() {
   };
 
   return (
-    <section id="kalender" className="py-24 bg-[#F6F2EA]">
+    <section id="kalender" className="py-16 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading
@@ -91,8 +91,8 @@ export function Kalender() {
                   <CalendarDays className="size-5" /> {MONTHS[cursor.m]} {cursor.y}
                 </h3>
                 <div className="flex gap-1">
-                  <button aria-label="Bulan sebelumnya" onClick={() => move(-1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronLeft className="size-5" /></button>
-                  <button aria-label="Bulan berikutnya" onClick={() => move(1)} className="grid place-items-center size-9 rounded-lg bg-[#F6F2EA] hover:bg-[#1C3A54] hover:text-white transition"><ChevronRight className="size-5" /></button>
+                  <button aria-label="Bulan sebelumnya" onClick={() => move(-1)} className="grid place-items-center size-9 rounded-lg bg-[#F2F4F6] hover:bg-[#1C3A54] hover:text-white transition"><ChevronLeft className="size-5" /></button>
+                  <button aria-label="Bulan berikutnya" onClick={() => move(1)} className="grid place-items-center size-9 rounded-lg bg-[#F2F4F6] hover:bg-[#1C3A54] hover:text-white transition"><ChevronRight className="size-5" /></button>
                 </div>
               </div>
               <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground mb-1">
@@ -106,7 +106,7 @@ export function Kalender() {
                     <div
                       key={i}
                       className={`min-h-16 rounded-lg p-1.5 text-left border transition ${
-                        isToday(d) ? "border-[#9C2B2F] bg-red-50" : evs.length ? "border-[#1C3A54]/20 bg-[#1C3A54]/5" : "border-transparent hover:bg-[#F6F2EA]"
+                        isToday(d) ? "border-[#9C2B2F] bg-red-50" : evs.length ? "border-[#1C3A54]/20 bg-[#1C3A54]/5" : "border-transparent hover:bg-[#F2F4F6]"
                       }`}
                     >
                       <span className={`text-xs ${isToday(d) ? "text-[#9C2B2F]" : "text-foreground"}`} style={{ fontWeight: isToday(d) ? 700 : 400 }}>{d}</span>
@@ -137,7 +137,7 @@ export function Kalender() {
               ) : (
                 <div className="space-y-3">
                   {upcoming.map((e) => (
-                    <div key={e.id} className="flex gap-3 p-3 rounded-xl bg-[#F6F2EA]">
+                    <div key={e.id} className="flex gap-3 p-3 rounded-xl bg-[#F2F4F6]">
                       <div className="grid place-items-center size-12 rounded-lg text-white shrink-0" style={{ background: eventBg(e.type) }}>
                         <EventIcon type={e.type} className="size-5" />
                       </div>
