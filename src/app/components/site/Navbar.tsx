@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Search, Menu, X, Globe } from "lucide-react";
 import { useLang, LANGUAGES } from "../../i18n/i18n";
+import { scrollToTarget } from "./smoothScroll";
 
 export function Navbar({ onSearch }: { onSearch: () => void }) {
   const { t, lang, setLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -21,7 +23,15 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
   ];
 
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 30);
+    let last = window.scrollY;
+    const h = () => {
+      const y = window.scrollY;
+      setScrolled(y > 30);
+      if (Math.abs(y - last) > 8) {
+        setHidden(y > 500 && y > last);
+        last = y;
+      }
+    };
     h();
     window.addEventListener("scroll", h);
     return () => window.removeEventListener("scroll", h);
@@ -33,12 +43,14 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
       navigate("/" + hash);
       return;
     }
-    const el = document.querySelector(hash);
-    el?.scrollIntoView({ behavior: "smooth" });
+    scrollToTarget(hash);
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3">
+    <header
+      className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3 transition-transform duration-500 ease-out"
+      style={{ transform: hidden && !mobileOpen && !langOpen ? "translateY(-130%)" : "translateY(0)" }}
+    >
       <div
         className={`max-w-6xl mx-auto rounded-2xl md:rounded-full px-3 md:px-4 py-2 flex items-center justify-between transition-all duration-300 ${
           scrolled ? "bg-white/90 backdrop-blur-md shadow-[0_8px_30px_rgba(16,25,35,0.12)]" : "bg-[#101923]/60 backdrop-blur-md"

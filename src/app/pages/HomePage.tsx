@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { Hero } from "../components/site/Hero";
 import { About } from "../components/site/About";
 import { PosterPopup } from "../components/site/Poster";
+import { scrollToTarget } from "../components/site/smoothScroll";
 import { useSearch } from "../components/site/PublicLayout";
 const Documentation = lazy(() => import("../components/site/Documentation").then((m) => ({ default: m.Documentation })));
 const Kalender = lazy(() => import("../components/site/Kalender").then((m) => ({ default: m.Kalender })));
@@ -25,11 +26,8 @@ export function HomePage() {
       // Section di bawah dimuat belakangan (lazy), jadi coba beberapa kali sampai elemennya ada.
       let tries = 0;
       const id = setInterval(() => {
-        const el = document.querySelector(location.hash);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-          clearInterval(id);
-        } else if (++tries > 20) clearInterval(id);
+        if (scrollToTarget(location.hash)) clearInterval(id);
+        else if (++tries > 20) clearInterval(id);
       }, 150);
       return () => clearInterval(id);
     }

@@ -48,7 +48,7 @@ export function Articles() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {list.map((a, idx) => (
               <Reveal key={a.id} delay={idx * 0.04}>
-                <article className="h-full flex flex-col rounded-2xl bg-[#F2F4F6] p-6">
+                <article className="h-full flex flex-col rounded-3xl bg-white p-7 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-500">
                   <div className="flex items-center gap-2 text-xs text-[#8A6620]" style={{ fontWeight: 600 }}>
                     {a.category === "kesehatan" ? <HeartPulse className="size-4" /> : <Leaf className="size-4" />}
                     {a.category === "kesehatan" ? i.kesehatan : i.lingkungan}

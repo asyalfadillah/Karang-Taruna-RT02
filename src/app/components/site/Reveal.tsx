@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import React from "react";
 
-// Hanya memudar halus saat muncul; tidak meluncur. Dimatikan kalau pengguna memilih "kurangi gerakan".
+// Muncul dengan naik halus saat di-scroll. Dimatikan kalau pengguna memilih "kurangi gerakan".
 export function Reveal({
   children,
   delay = 0,
@@ -16,10 +16,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: Math.min(delay, 0.2) }}
+      transition={{ duration: 0.75, delay: Math.min(delay, 0.4), ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

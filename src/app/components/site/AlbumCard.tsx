@@ -8,7 +8,7 @@ export function AlbumCard({ album }: { album: Album }) {
   const { photos, videos } = useStore();
   const c = countMedia(album.id, photos, videos);
   return (
-    <div className="group rounded-2xl overflow-hidden bg-white border border-black/5 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col">
+    <div className="group rounded-3xl overflow-hidden bg-white border border-black/5 shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 flex flex-col">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={album.cover}

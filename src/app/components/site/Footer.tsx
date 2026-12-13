@@ -20,7 +20,7 @@ export function Footer() {
   ];
   const go = (hash: string) => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
   return (
-    <footer className="bg-[#1C3A54] text-white pt-16 pb-8">
+    <footer className="rounded-t-[2rem] md:rounded-t-[3rem] bg-[#1C3A54] text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">

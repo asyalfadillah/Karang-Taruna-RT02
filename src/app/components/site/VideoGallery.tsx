@@ -18,8 +18,9 @@ export function VideoGallery() {
   };
 
   return (
-    <section id="video" className="py-16 md:py-28 bg-[#122A3D] text-white">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
+    <section id="video" className="bg-white px-3 md:px-6 py-3 md:py-6">
+      <div className="max-w-[88rem] mx-auto rounded-[2rem] md:rounded-[3rem] bg-[#122A3D] text-white py-16 md:py-28">
+      <div className="max-w-7xl mx-auto px-5 md:px-12">
         <Reveal>
           <div className="mb-10 md:mb-14 grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="md:col-span-7 text-[2rem] md:text-5xl leading-[1.06] tracking-[-0.03em]" style={{ fontWeight: 700 }}>{t("video.title")}</h2>
@@ -63,6 +64,7 @@ export function VideoGallery() {
             </Reveal>
           ))}
         </div>
+      </div>
       </div>
 
       <AnimatePresence>
