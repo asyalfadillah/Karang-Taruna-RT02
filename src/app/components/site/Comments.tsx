@@ -42,8 +42,8 @@ export function Comments() {
   };
 
   return (
-    <section id="komentar" className="py-24 bg-white">
-      <div className="max-w-3xl mx-auto px-4 md:px-8">
+    <section id="komentar" className="py-16 md:py-28 bg-[#F2F4F6]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading
             eyebrow={t("comments.eyebrow")}
@@ -52,8 +52,9 @@ export function Comments() {
           />
         </Reveal>
 
+        <div className="max-w-3xl">
         <Reveal delay={0.1}>
-          <form onSubmit={submit} className="rounded-2xl border border-black/5 bg-[#F6F2EA] p-5 space-y-3">
+          <form onSubmit={submit} className="rounded-2xl border border-black/5 bg-[#F2F4F6] p-5 space-y-3">
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -104,6 +105,7 @@ export function Comments() {
               </Reveal>
             ))
           )}
+        </div>
         </div>
       </div>
     </section>

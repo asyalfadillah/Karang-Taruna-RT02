@@ -16,7 +16,7 @@ export function Hero() {
   const scrollTo = (hash: string) => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <section id="beranda" className="relative min-h-[92vh] md:min-h-screen flex items-end md:items-center overflow-hidden">
+    <section id="beranda" className="relative min-h-[88svh] md:min-h-screen flex items-end md:items-center overflow-hidden">
       {/* slider */}
       <AnimatePresence initial={false}>
         <motion.div
@@ -31,20 +31,14 @@ export function Hero() {
         </motion.div>
       </AnimatePresence>
       {/* Overlay lebih gelap di bawah (tempat teks), lebih terang di atas — bukan gradient penuh warna */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/5" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/40 to-transparent" />
 
       {/* content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pb-16 pt-24 md:py-28 w-full">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-2xl">
-          <div className="mb-5">
-            <span className="text-xs tracking-[0.18em] uppercase text-[#d9bd7a]" style={{ fontWeight: 600 }}>
-              {t("hero.badge")}
-            </span>
-          </div>
-          <h1 className="text-white text-4xl md:text-6xl leading-[1.08]" style={{ fontWeight: 600 }}>
-            {t("hero.titlePrefix")}{" "}
-            <span className="text-[#c79a4b]">{t("hero.titleHighlight")}</span>
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
+          <h1 className="text-white text-[2.6rem] sm:text-6xl md:text-7xl leading-[1.02] tracking-[-0.035em]" style={{ fontWeight: 700 }}>
+            {t("hero.titlePrefix")} {t("hero.titleHighlight")}
           </h1>
           <p className="mt-5 md:mt-6 text-white/80 text-base md:text-lg max-w-xl leading-relaxed">
             {t("hero.desc")}
@@ -53,11 +47,11 @@ export function Hero() {
           <div className="mt-7 md:mt-9">
             <button
               onClick={() => scrollTo("#dokumentasi")}
-              className="group flex items-center gap-2.5 text-white hover:text-[#A8802F] transition-colors"
-              style={{ fontWeight: 500 }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-white text-[#1C3A54] pl-6 pr-5 py-3.5 hover:bg-[#F2F4F6] transition-colors"
+              style={{ fontWeight: 600 }}
             >
               {t("hero.cta")}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="size-4" />
             </button>
           </div>
         </motion.div>

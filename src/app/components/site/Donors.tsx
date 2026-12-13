@@ -12,8 +12,8 @@ export const DONORS: { name: string; note?: string }[] = [
 export function Donors() {
   const { t } = useLang();
   return (
-    <section id="donatur" className="py-24 bg-[#F6F2EA]">
-      <div className="max-w-5xl mx-auto px-4 md:px-8">
+    <section id="donatur" className="py-16 md:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading
             eyebrow={t("donors.eyebrow")}
@@ -39,7 +39,7 @@ export function Donors() {
         </div>
 
         <Reveal delay={0.2}>
-          <p className="text-center text-sm text-muted-foreground mt-10">
+          <p className="text-sm text-muted-foreground mt-10 max-w-2xl">
             {t("donors.note")}
           </p>
         </Reveal>

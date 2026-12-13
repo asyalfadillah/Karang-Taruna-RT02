@@ -1,6 +1,7 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import React from "react";
 
+// Hanya memudar halus saat muncul; tidak meluncur. Dimatikan kalau pengguna memilih "kurangi gerakan".
 export function Reveal({
   children,
   delay = 0,
@@ -10,13 +11,15 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: Math.min(delay, 0.2) }}
     >
       {children}
     </motion.div>
@@ -24,30 +27,20 @@ export function Reveal({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   desc,
-  align = "center",
 }: {
   eyebrow?: string;
   title: string;
   desc?: string;
   align?: "center" | "left";
 }) {
-  const isCenter = align === "center";
   return (
-    <div className={`max-w-2xl mb-12 ${isCenter ? "mx-auto text-center" : ""}`}>
-      {eyebrow && (
-        <div className={`mb-4 ${isCenter ? "text-center" : ""}`}>
-          <span className="text-xs tracking-[0.18em] uppercase text-[#8A6620]" style={{ fontWeight: 600 }}>
-            {eyebrow}
-          </span>
-        </div>
-      )}
-      <h2 className="text-3xl md:[font-size:2.5rem] text-[#211C17] leading-[1.15]" style={{ fontWeight: 600 }}>
+    <div className="mb-10 md:mb-14 grid gap-4 md:grid-cols-12 md:items-start">
+      <h2 className="md:col-span-7 text-[2rem] md:text-5xl leading-[1.06] tracking-[-0.03em] text-[#101923]" style={{ fontWeight: 700 }}>
         {title}
       </h2>
-      {desc && <p className="mt-4 text-muted-foreground leading-relaxed">{desc}</p>}
+      {desc && <p className="md:col-span-5 md:justify-self-end md:pt-3 max-w-md text-[#4A5560] leading-relaxed">{desc}</p>}
     </div>
   );
 }

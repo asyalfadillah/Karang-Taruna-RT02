@@ -41,9 +41,9 @@ export function Countdown({ date, compact, large }: { date: string; compact?: bo
   }
 
   return (
-    <div className={large ? "flex gap-3 justify-center" : "flex gap-1.5"}>
+    <div className={large ? "flex gap-2 md:gap-3" : "flex gap-1.5"}>
       {items.map((i) => (
-        <div key={i.l} className={`rounded-lg bg-white/10 border border-white/20 backdrop-blur text-center ${large ? "px-2 py-4 w-20 md:w-28" : "flex-1 px-1.5 py-1.5"}`}>
+        <div key={i.l} className={`rounded-lg bg-white/10 border border-white/20 backdrop-blur text-center ${large ? "px-2 py-4 flex-1 md:w-24 md:flex-none" : "flex-1 px-1.5 py-1.5"}`}>
           <div className={large ? "text-3xl md:text-4xl text-white" : "text-base text-white"} style={{ fontWeight: 800 }}>{String(i.v).padStart(2, "0")}</div>
           <div className={large ? "text-xs mt-1 text-white/70 uppercase tracking-wide" : "text-[9px] text-white/70 uppercase tracking-wide"}>{i.l}</div>
         </div>

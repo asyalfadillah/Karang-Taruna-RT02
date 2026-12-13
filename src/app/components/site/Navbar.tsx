@@ -38,15 +38,15 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
   };
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 backdrop-blur shadow-md py-2" : "bg-transparent py-4"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+    <header className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3">
+      <div
+        className={`max-w-6xl mx-auto rounded-2xl md:rounded-full px-3 md:px-4 py-2 flex items-center justify-between transition-all duration-300 ${
+          scrolled ? "bg-white/90 backdrop-blur-md shadow-[0_8px_30px_rgba(16,25,35,0.12)]" : "bg-[#101923]/60 backdrop-blur-md"
+        }`}
+      >
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <span className="grid place-items-center size-11 rounded-xl overflow-hidden bg-white shadow-lg">
+          <span className="grid place-items-center size-10 rounded-full overflow-hidden bg-white">
             <img src="/logo.png" alt="Logo Karang Taruna RT 02" className="size-full object-contain p-0.5" />
           </span>
           <span className="leading-tight">
@@ -63,7 +63,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
             <button
               key={l.to}
               onClick={() => goHash(l.to)}
-              className={`px-3 py-2 rounded-lg text-sm transition hover:text-[#9C2B2F] ${
+              className={`px-3.5 py-2 rounded-full text-sm transition hover:bg-black/5 hover:text-[#9C2B2F] ${
                 scrolled ? "text-foreground" : "text-white"
               }`}
             >
@@ -94,7 +94,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                       setLang(l.code);
                       setLangOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#F6F2EA] transition ${lang === l.code ? "text-[#9C2B2F]" : "text-foreground"}`}
+                    className={`w-full text-left px-4 py-2.5 text-sm hover:bg-[#F2F4F6] transition ${lang === l.code ? "text-[#9C2B2F]" : "text-foreground"}`}
                     style={{ fontWeight: lang === l.code ? 600 : 400 }}
                   >
                     {l.native}
@@ -125,12 +125,12 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white shadow-lg mt-2 mx-4 rounded-xl overflow-hidden">
+        <div className="lg:hidden bg-white shadow-lg mt-2 max-w-6xl mx-auto rounded-2xl overflow-hidden">
           {LINKS.map((l) => (
             <button
               key={l.to}
               onClick={() => goHash(l.to)}
-              className="block w-full text-left px-5 py-3 border-b border-black/5 hover:bg-[#F6F2EA] transition"
+              className="block w-full text-left px-5 py-3 border-b border-black/5 hover:bg-[#F2F4F6] transition"
             >
               {l.label}
             </button>

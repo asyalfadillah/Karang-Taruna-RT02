@@ -15,14 +15,14 @@ export function PhotoGallery() {
   const shown = photos.slice(0, visible);
 
   return (
-    <section id="galeri" className="py-24 bg-white">
+    <section id="galeri" className="py-16 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <Reveal>
           <SectionHeading eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} desc={t("gallery.desc")} />
         </Reveal>
 
         {photos.length === 0 && (
-          <div className="text-center py-16 rounded-2xl border-2 border-dashed border-[#1C3A54]/20 bg-[#F6F2EA]">
+          <div className="text-center py-16 rounded-2xl border-2 border-dashed border-[#1C3A54]/20 bg-[#F2F4F6]">
             <p className="text-lg text-[#1C3A54]" style={{ fontWeight: 600 }}>{t("gallery.empty")}</p>
             <p className="text-muted-foreground mt-1">{t("gallery.emptySub")}</p>
           </div>

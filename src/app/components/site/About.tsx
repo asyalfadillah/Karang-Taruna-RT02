@@ -1,35 +1,35 @@
-import { Reveal, SectionHeading } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { useLang } from "../../i18n/i18n";
 
 export function About() {
   const { t } = useLang();
 
   const FEATURES = [
-    { n: "01", title: t("about.f1t"), desc: t("about.f1d") },
-    { n: "02", title: t("about.f2t"), desc: t("about.f2d") },
-    { n: "03", title: t("about.f3t"), desc: t("about.f3d") },
-    { n: "04", title: t("about.f4t"), desc: t("about.f4d") },
+    { title: t("about.f1t"), desc: t("about.f1d") },
+    { title: t("about.f2t"), desc: t("about.f2d") },
+    { title: t("about.f3t"), desc: t("about.f3d") },
+    { title: t("about.f4t"), desc: t("about.f4d") },
   ];
 
   return (
-    <section id="tentang" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <Reveal>
-          <SectionHeading eyebrow={t("about.eyebrow")} title={t("about.title")} desc={t("about.desc")} />
+    <section id="tentang" className="py-16 md:py-28 bg-white">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 grid gap-10 md:grid-cols-12 md:gap-12">
+        <Reveal className="md:col-span-5">
+          <h2 className="text-[2rem] md:text-5xl leading-[1.06] tracking-[-0.03em] text-[#101923]" style={{ fontWeight: 700 }}>
+            {t("about.title")}
+          </h2>
+          <p className="mt-5 text-[#4A5560] leading-relaxed max-w-md">{t("about.desc")}</p>
         </Reveal>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.08}>
-              <div className="h-full pt-2">
-                <span className="block text-3xl text-[#8A6620]/70" style={{ fontFamily: "var(--font-heading)", fontWeight: 500 }}>
-                  {f.n}
-                </span>
-                <h3 className="mt-3 text-[#211C17]" style={{ fontWeight: 600 }}>{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+        <Reveal className="md:col-span-7">
+          <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+            {FEATURES.map((f) => (
+              <div key={f.title}>
+                <dt className="text-[#1C3A54] text-lg" style={{ fontWeight: 650 }}>{f.title}</dt>
+                <dd className="mt-1.5 text-[#4A5560] leading-relaxed">{f.desc}</dd>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
